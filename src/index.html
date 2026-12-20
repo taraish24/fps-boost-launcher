@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
+    <title>FPS Boost Launcher</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">⛏</span>
+          <div>
+            <h1>FPS Boost Launcher</h1>
+            <p>Minecraft Java + Fabric + built-in optimization mods</p>
+          </div>
+        </div>
+        <div id="account-chip" class="chip hidden"></div>
+      </header>
+
+      <main class="layout">
+        <section class="column">
+          <article class="card" id="account-card">
+            <h2>Account</h2>
+            <div id="account-signed-out">
+              <button id="btn-microsoft" class="btn btn-primary">Sign in with Microsoft</button>
+              <p class="hint">This opens a Microsoft login window. Use it to play on servers.</p>
+              <div class="divider"><span>or</span></div>
+              <form id="offline-form" class="row">
+                <input
+                  id="offline-name"
+                  type="text"
+                  maxlength="16"
+                  placeholder="Offline name"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button type="submit" class="btn">Use offline</button>
+              </form>
+              <p class="hint">Offline mode is for local testing. Online servers will reject it.</p>
+            </div>
+            <div id="account-signed-in" class="hidden">
+              <div class="account-row">
+                <div id="account-avatar" class="avatar"></div>
+                <div class="grow">
+                  <div id="account-name" class="account-name"></div>
+                  <div id="account-type" class="account-type"></div>
+                </div>
+                <button id="btn-signout" class="btn btn-ghost">Sign out</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Game settings</h2>
+            <label class="field">
+              <span>Minecraft version</span>
+              <select id="version-select"></select>
+            </label>
+
+            <label class="field">
+              <span>Memory (RAM): <strong id="memory-value">4 GB</strong></span>
+              <input id="memory-slider" type="range" min="1" max="8" step="0.5" value="4" />
+            </label>
+
+            <div class="row two">
+              <label class="field grow">
+                <span>Window width</span>
+                <input id="width-input" type="number" min="400" step="10" value="1280" />
+              </label>
+              <label class="field grow">
+                <span>Window height</span>
+                <input id="height-input" type="number" min="300" step="10" value="720" />
+              </label>
+            </div>
+
+            <label class="check">
+              <input id="fullscreen-check" type="checkbox" />
+              <span>Start fullscreen</span>
+            </label>
+          </article>
+
+          <article class="card">
+            <h2>Built-in mods</h2>
+            <p class="hint">Mods come from Modrinth and match the selected version.</p>
+            <ul id="mod-list" class="mod-list"></ul>
+          </article>
+        </section>
+
+        <section class="column">
+          <article class="card launch-card">
+            <h2>Launch</h2>
+            <div id="summary" class="summary"></div>
+            <button id="btn-play" class="btn btn-play" disabled>PLAY</button>
+            <div id="progress-wrap" class="progress-wrap hidden">
+              <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+              <div id="status" class="status"></div>
+            </div>
+            <div id="status-idle" class="status">Sign in to start.</div>
+          </article>
+
+          <article class="card log-card">
+            <div class="log-head">
+              <h2>Log</h2>
+              <button id="btn-clear-log" class="btn btn-ghost small">Clear</button>
+            </div>
+            <pre id="log" class="log"></pre>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="renderer.js"></script>
+  </body>
+</html>

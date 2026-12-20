@@ -1,0 +1,19 @@
+{
+  "name": "fps-boost-launcher",
+  "productName": "FPS Boost Launcher",
+  "version": "0.1.0",
+  "description": "Minecraft launcher with built-in FPS optimization mods (Fabric).",
+  "main": "src/main.js",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check src/main.js && node --check src/preload.cjs && node --check src/renderer.js && node --check src/lib/paths.js && node --check src/lib/mods.js && node --check src/lib/minecraft.js"
+  },
+  "dependencies": {
+    "eml-lib": "^2.7.4"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}

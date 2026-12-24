@@ -3,39 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'" />
-    <title>FPS Boost Launcher</title>
+    <title>Lift</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="app">
       <header class="topbar">
         <div class="brand">
-          <span class="brand-mark">⛏</span>
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 13.5 12 6.5l7 7" />
+              <path d="M5 19.5 12 12.5l7 7" opacity="0.4" />
+            </svg>
+          </span>
           <div>
-            <h1>FPS Boost Launcher</h1>
-            <p>Minecraft Java + Fabric + built-in optimization mods</p>
+            <h1>Lift</h1>
+            <p>Minecraft Java · Fabric · speed mods built in</p>
           </div>
         </div>
         <div id="account-chip" class="chip hidden"></div>
       </header>
 
       <main class="layout">
-        <section class="column">
+        <aside class="column side">
           <article class="card" id="account-card">
-            <h2>Account</h2>
+            <h2>Player</h2>
             <div id="account-signed-out">
               <button id="btn-microsoft" class="btn btn-primary">Sign in with Microsoft</button>
               <p class="hint">This opens a Microsoft login window. Use it to play on servers.</p>
               <div class="divider"><span>or</span></div>
               <form id="offline-form" class="row">
-                <input
-                  id="offline-name"
-                  type="text"
-                  maxlength="16"
-                  placeholder="Offline name"
-                  autocomplete="off"
-                  spellcheck="false"
-                />
+                <input id="offline-name" type="text" maxlength="16" placeholder="Offline name" autocomplete="off" spellcheck="false" />
                 <button type="submit" class="btn">Use offline</button>
               </form>
               <p class="hint">Offline mode is for local testing. Online servers will reject it.</p>
@@ -53,17 +51,15 @@
           </article>
 
           <article class="card">
-            <h2>Game settings</h2>
+            <h2>Game</h2>
             <label class="field">
               <span>Minecraft version</span>
               <select id="version-select"></select>
             </label>
-
             <label class="field">
               <span>Memory (RAM): <strong id="memory-value">4 GB</strong></span>
               <input id="memory-slider" type="range" min="1" max="8" step="0.5" value="4" />
             </label>
-
             <div class="row two">
               <label class="field grow">
                 <span>Window width</span>
@@ -74,7 +70,6 @@
                 <input id="height-input" type="number" min="300" step="10" value="720" />
               </label>
             </div>
-
             <label class="check">
               <input id="fullscreen-check" type="checkbox" />
               <span>Start fullscreen</span>
@@ -82,17 +77,23 @@
           </article>
 
           <article class="card">
-            <h2>Built-in mods</h2>
+            <h2>Boost mods</h2>
             <p class="hint">Mods come from Modrinth and match the selected version.</p>
             <ul id="mod-list" class="mod-list"></ul>
           </article>
-        </section>
+        </aside>
 
-        <section class="column">
-          <article class="card launch-card">
-            <h2>Launch</h2>
+        <section class="column stage">
+          <article class="card launch-card hero-card">
+            <div class="hero-head">
+              <span class="eyebrow">Ready check</span>
+              <h2>Launch deck</h2>
+            </div>
             <div id="summary" class="summary"></div>
-            <button id="btn-play" class="btn btn-play" disabled>PLAY</button>
+            <button id="btn-play" class="btn btn-play" disabled>
+              <span class="play-label">Play</span>
+              <span class="play-sub">Start Minecraft</span>
+            </button>
             <div id="progress-wrap" class="progress-wrap hidden">
               <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
               <div id="status" class="status"></div>
@@ -102,7 +103,7 @@
 
           <article class="card log-card">
             <div class="log-head">
-              <h2>Log</h2>
+              <h2>Activity</h2>
               <button id="btn-clear-log" class="btn btn-ghost small">Clear</button>
             </div>
             <pre id="log" class="log"></pre>
